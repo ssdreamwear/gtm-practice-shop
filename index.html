@@ -1,91 +1,341 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GTM Practice Shop</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PulseCart | Tech &amp; Audio Store</title>
+<meta name="description" content="PulseCart demo store for testing GA4 ecommerce, Meta Pixel and server-side tracking through Google Tag Manager.">
 
-  <!-- Google Tag Manager -->
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-THRH2RMH"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
-  </script>
-  <!-- End Google Tag Manager -->
+<!-- Google Tag Manager -->
+<script>
+window.dataLayer = window.dataLayer || [];
+(function(w,d,s,l,i){w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
+j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-THRH2RMH');
+</script>
+<!-- End Google Tag Manager -->
 
-  <style>
-    body { font-family: Arial, sans-serif; max-width: 900px; margin: 36px auto; padding: 0 16px; background: #f4f6f9; color: #111827; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
-    .card { background: #fff; padding: 18px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
-    button { padding: 9px 14px; margin-right: 6px; margin-top: 8px; border: 0; border-radius: 6px; cursor: pointer; font-weight: 600; }
-    .btn-cart { background: #111827; color: #fff; }
-    .btn-checkout { background: #2563eb; color: #fff; }
-    .btn-buy { background: #059669; color: #fff; }
-    .bar { background: #fff; padding: 14px 18px; border-radius: 10px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
-    .status { font-size: 14px; color: #065f46; font-weight: 600; }
-  </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--ink:#14171c;--muted:#5d6572;--line:#e1e4e9;--brand:#0b7a75;--brand-d:#085e5a;--warn:#b45309;--danger:#b91c1c;--r:12px;
+--mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.top{background:var(--ink);color:#cfd5dd;font-size:13px;text-align:center;padding:8px 12px}
+header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:16px;height:64px}
+.brand{font-weight:800;font-size:21px;letter-spacing:-.5px}
+.brand i{font-style:normal;color:var(--brand)}
+.search{flex:1;max-width:420px;margin-left:auto}
+.search input{width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg)}
+.cartbtn{position:relative;border:0;background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-weight:600;cursor:pointer}
+.cartbtn b{background:var(--brand);border-radius:999px;padding:1px 8px;margin-left:6px;font-size:12px}
+.hero{padding:40px 0 28px}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.08;letter-spacing:-1.2px;margin:0 0 12px;max-width:640px}
+.hero p{margin:0 0 20px;color:var(--muted);max-width:520px;font-size:17px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 22px;color:var(--muted);font-size:14px}
+.btn{border:0;border-radius:10px;padding:11px 18px;font-weight:600;cursor:pointer;transition:background .15s}
+.btn-p{background:var(--brand);color:#fff}.btn-p:hover{background:var(--brand-d)}
+.btn-d{background:var(--ink);color:#fff}
+.btn-s{background:#eef0f3}.btn-s:hover{background:#e1e4e9}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.bar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin:8px 0 16px}
+.cats{display:flex;flex-wrap:wrap;gap:8px}
+.cats button{border:1px solid var(--line);background:#fff;padding:7px 15px;border-radius:999px;cursor:pointer;font-weight:500}
+.cats button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+select.sort{padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;padding-bottom:56px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column}
+.thumb{height:150px;border-radius:8px;display:grid;place-items:center;font-size:54px;margin-bottom:14px;cursor:pointer}
+.cat{font-size:13px;color:var(--muted)}
+.card h3{margin:2px 0 4px;font-size:17px;cursor:pointer}
+.rate{font-size:13px;color:var(--warn)}
+.price{font-size:19px;font-weight:700;margin:8px 0 14px;margin-top:auto;padding-top:8px}
+.row{display:flex;gap:8px}.row .btn{flex:1}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:48px 0}
+
+.overlay{position:fixed;inset:0;background:rgba(20,23,28,.5);display:none;z-index:60}
+.overlay.open{display:flex}
+.drawer{margin-left:auto;width:min(430px,100%);background:#fff;height:100%;display:flex;flex-direction:column}
+.drawer>header{position:static;display:flex;justify-content:space-between;align-items:center;padding:18px 22px}
+.drawer h2,.modal h2{margin:0;font-size:20px}
+.items{flex:1;overflow:auto;padding:0 22px}
+.ci{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.ci .em{font-size:30px}.ci .nm{flex:1;font-weight:600;font-size:15px}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:28px;height:28px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer}
+.foot{padding:18px 22px;border-top:1px solid var(--line)}
+.tot{display:flex;justify-content:space-between;font-weight:700;font-size:18px;margin-bottom:12px}
+.modal-o{align-items:center;justify-content:center;padding:16px}
+.modal{background:#fff;border-radius:16px;padding:26px;width:min(500px,100%);max-height:92vh;overflow:auto}
+.field{margin-bottom:14px}.field label{display:block;font-size:13px;font-weight:600;margin-bottom:5px}
+.field input,.field select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.field .err{display:none;color:var(--danger);font-size:12px;margin-top:4px}
+.field.bad input{border-color:var(--danger)}.field.bad .err{display:block}
+.sum{background:var(--bg);border-radius:10px;padding:12px 14px;margin:6px 0 16px;font-size:14px}
+.sum div{display:flex;justify-content:space-between;padding:2px 0}
+.sum .g{font-weight:700;font-size:16px;border-top:1px solid var(--line);margin-top:6px;padding-top:8px}
+.steps{display:flex;gap:6px;margin-bottom:18px;font-size:13px;color:var(--muted)}
+.steps span{flex:1;border-top:3px solid var(--line);padding-top:6px}.steps span.on{border-color:var(--brand);color:var(--ink);font-weight:600}
+.ok{text-align:center}.ok .big{font-size:44px}
+
+/* dataLayer inspector */
+.dbg{position:fixed;right:16px;bottom:16px;z-index:50;width:min(400px,calc(100% - 32px))}
+.dbg-h{display:flex;justify-content:space-between;align-items:center;background:var(--ink);color:#fff;border-radius:12px;padding:10px 14px;cursor:pointer;font-size:13px;font-weight:600;width:100%;border:0}
+.dbg-h small{font-family:var(--mono);color:#7be0d9;font-weight:400}
+.dbg-b{display:none;background:#0e1116;color:#d6dbe3;border-radius:12px 12px 0 0;max-height:46vh;overflow:auto;font:12px/1.5 var(--mono);margin-bottom:-6px;padding-bottom:10px}
+.dbg.open .dbg-b{display:block}
+.ev{padding:10px 14px;border-bottom:1px solid #222831}
+.ev b{color:#7be0d9;font-weight:500}.ev time{color:#6b7380;float:right}
+.ev pre{margin:6px 0 0;white-space:pre-wrap;word-break:break-word;color:#aab2bf}
+.dbg-t{padding:8px 14px;display:flex;gap:8px;position:sticky;top:0;background:#0e1116}
+.dbg-t button{background:#1b212a;color:#d6dbe3;border:0;border-radius:6px;padding:4px 10px;cursor:pointer;font:12px var(--mono)}
+footer{border-top:1px solid var(--line);background:#fff;padding:26px 0 90px;color:var(--muted);font-size:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
-  <!-- Google Tag Manager (noscript) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-THRH2RMH"
-  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-  <!-- End Google Tag Manager (noscript) -->
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-THRH2RMH" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<div class="top">Free delivery inside Dhaka on orders over BDT 5,000</div>
+<header>
+  <div class="wrap nav">
+    <div class="brand">Pulse<i>Cart</i></div>
+    <div class="search"><input id="q" type="search" placeholder="Search products" aria-label="Search products"></div>
+    <button class="cartbtn" onclick="openCart()" aria-label="Open cart">Cart<b id="cc">0</b></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Tech and audio, picked for everyday use</h1>
+    <p>Earbuds, watches, headsets and chargers with genuine warranty and fast delivery across Bangladesh.</p>
+    <div class="trust"><span>7-day easy returns</span><span>Cash on delivery</span><span>1-year warranty</span></div>
+  </section>
 
   <div class="bar">
-    <div><strong>GTM Practice Shop</strong> — <code>GTM-THRH2RMH</code></div>
-    <div class="status" id="status">Cart: 0 items | Ready</div>
+    <div class="cats" id="cats"></div>
+    <select class="sort" id="sort" aria-label="Sort products">
+      <option value="">Featured</option><option value="asc">Price: low to high</option><option value="desc">Price: high to low</option>
+    </select>
   </div>
+  <div class="grid" id="grid"></div>
+</main>
 
-  <div class="grid">
-    <div class="card">
-      <h3>Wireless Earbuds Pro</h3>
-      <p>SKU: GAD-101 | Price: 2500 BDT</p>
-      <button class="btn-cart" onclick="trackEvent('add_to_cart', 'GAD-101', 'Wireless Earbuds Pro', 2500)">Add to Cart</button>
-      <button class="btn-checkout" onclick="trackEvent('begin_checkout', 'GAD-101', 'Wireless Earbuds Pro', 2500)">Checkout</button>
-      <button class="btn-buy" onclick="trackEvent('purchase', 'GAD-101', 'Wireless Earbuds Pro', 2500)">Buy Now</button>
+<footer><div class="wrap">PulseCart demo store. No real payments are processed.</div></footer>
+
+<!-- Cart -->
+<div class="overlay" id="cartO" onclick="if(event.target===this)closeCart()">
+  <aside class="drawer" role="dialog" aria-modal="true" aria-label="Cart">
+    <header><h2>Your cart</h2><button class="btn btn-s" onclick="closeCart()">Close</button></header>
+    <div class="items" id="items"></div>
+    <div class="foot">
+      <div class="tot"><span>Subtotal</span><span id="sub">BDT 0</span></div>
+      <button class="btn btn-p" style="width:100%" id="coBtn" onclick="startCheckout()">Checkout</button>
     </div>
+  </aside>
+</div>
 
-    <div class="card">
-      <h3>Smart Watch Lite</h3>
-      <p>SKU: GAD-102 | Price: 4200 BDT</p>
-      <button class="btn-cart" onclick="trackEvent('add_to_cart', 'GAD-102', 'Smart Watch Lite', 4200)">Add to Cart</button>
-      <button class="btn-checkout" onclick="trackEvent('begin_checkout', 'GAD-102', 'Smart Watch Lite', 4200)">Checkout</button>
-      <button class="btn-buy" onclick="trackEvent('purchase', 'GAD-102', 'Smart Watch Lite', 4200)">Buy Now</button>
+<!-- Product -->
+<div class="overlay modal-o" id="prodO" onclick="if(event.target===this)closeProd()">
+  <div class="modal" role="dialog" aria-modal="true" id="prodM"></div>
+</div>
+
+<!-- Checkout -->
+<div class="overlay modal-o" id="coO" onclick="if(event.target===this)closeCo()">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Checkout">
+    <div id="coForm">
+      <h2>Checkout</h2>
+      <div class="steps"><span class="on" id="s1">1. Delivery</span><span id="s2">2. Payment</span></div>
+      <div id="step1">
+        <div class="field"><label for="nm">Full name</label><input id="nm" autocomplete="name"><div class="err">Enter your full name.</div></div>
+        <div class="field"><label for="em">Email</label><input id="em" type="email" autocomplete="email"><div class="err">Enter a valid email address.</div></div>
+        <div class="field"><label for="ph">Phone / WhatsApp</label><input id="ph" type="tel" autocomplete="tel" placeholder="01XXXXXXXXX"><div class="err">Enter a valid Bangladesh mobile number.</div></div>
+        <div class="field"><label for="zn">Delivery zone</label>
+          <select id="zn"><option value="Dhaka">Inside Dhaka (BDT 60)</option><option value="Outside Dhaka">Outside Dhaka (BDT 120)</option></select></div>
+        <div class="row"><button class="btn btn-s" onclick="closeCo()">Cancel</button><button class="btn btn-p" onclick="toPayment()">Continue</button></div>
+      </div>
+      <div id="step2" style="display:none">
+        <div class="field"><label for="pm">Payment method</label>
+          <select id="pm"><option value="Cash on Delivery">Cash on delivery</option><option value="bKash">bKash</option><option value="Nagad">Nagad</option><option value="Card">Card</option></select></div>
+        <div class="sum" id="sum"></div>
+        <div class="row"><button class="btn btn-s" onclick="back1()">Back</button><button class="btn btn-p" onclick="placeOrder()">Place order</button></div>
+      </div>
+    </div>
+    <div class="ok" id="coOk" style="display:none">
+      <div class="big">✓</div><h2>Order confirmed</h2>
+      <p style="color:var(--muted)" id="okTxt"></p>
+      <button class="btn btn-d" onclick="closeCo()">Continue shopping</button>
     </div>
   </div>
+</div>
 
-  <script>
-    const products = [
-      { item_id: 'GAD-101', item_name: 'Wireless Earbuds Pro', price: 2500, quantity: 1 },
-      { item_id: 'GAD-102', item_name: 'Smart Watch Lite', price: 4200, quantity: 1 }
-    ];
+<!-- dataLayer inspector -->
+<div class="dbg" id="dbg">
+  <div class="dbg-b" id="dbgB">
+    <div class="dbg-t"><button onclick="dbgClear()">Clear</button><button onclick="dbgCopy()">Copy all</button></div>
+    <div id="dbgL"></div>
+  </div>
+  <button class="dbg-h" onclick="document.getElementById('dbg').classList.toggle('open')" aria-expanded="false">
+    <span>dataLayer inspector</span><small id="dbgN">0 events</small>
+  </button>
+</div>
 
-    window.dataLayer.push({
-      event: 'view_item_list',
-      ecommerce: { currency: 'BDT', items: products }
-    });
+<script>
+const CUR='BDT', FREE_SHIP=5000;
+const PRODUCTS=[
+ {id:'GAD-101',name:'Wireless Earbuds Pro',category:'Audio',price:2500,emoji:'🎧',rating:4.6,bg:'#dff3f1',desc:'Bluetooth 5.3, 30-hour battery with case, IPX4 sweat resistance.'},
+ {id:'GAD-102',name:'Smart Watch Lite',category:'Wearables',price:4200,emoji:'⌚',rating:4.4,bg:'#e8ecf8',desc:'1.8-inch display, heart-rate and sleep tracking, 7-day battery.'},
+ {id:'GAD-103',name:'ANC Studio Headset',category:'Audio',price:6800,emoji:'🎶',rating:4.8,bg:'#f4e9df',desc:'Hybrid active noise cancelling, 40mm drivers, foldable design.'},
+ {id:'GAD-104',name:'65W GaN Fast Charger',category:'Accessories',price:1950,emoji:'⚡',rating:4.7,bg:'#f6f0cf',desc:'Three ports (2 USB-C, 1 USB-A), charges a laptop and phone together.'}
+];
+let cart=JSON.parse(sessionStorage.getItem('pc_cart')||'[]'), cat='All', sort='', term='', shipTier=null, loggedEvents=[];
+const $=id=>document.getElementById(id), money=n=>CUR+' '+n.toLocaleString('en-US');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const byId=id=>PRODUCTS.find(p=>p.id===id);
+const item=(p,extra={})=>({item_id:p.id,item_name:p.name,item_category:p.category,price:p.price,quantity:1,...extra});
+const cartVal=()=>cart.reduce((s,x)=>s+x.price*x.qty,0);
+const cartItems=()=>cart.map((x,i)=>item(x,{quantity:x.qty,index:i}));
 
-    let cartCount = 0;
+/* ---- Tracking: one place for every push ---- */
+function track(event,ecommerce,extra){
+  if(ecommerce!==undefined){dataLayer.push({ecommerce:null});}   // clear previous ecommerce object (GA4 requirement)
+  const obj={event,event_id:event+'_'+Date.now()+'_'+Math.random().toString(36).slice(2,8),...extra};
+  if(ecommerce!==undefined)obj.ecommerce=ecommerce;
+  dataLayer.push(obj); logEvent(obj);
+}
+function logEvent(o){
+  loggedEvents.unshift(o);
+  $('dbgN').textContent=loggedEvents.length+' events';
+  const d=document.createElement('div');d.className='ev';
+  d.innerHTML='<time>'+new Date().toLocaleTimeString()+'</time><b>'+esc(o.event)+'</b><pre>'+esc(JSON.stringify(o,null,2))+'</pre>';
+  $('dbgL').prepend(d);
+}
+function dbgClear(){loggedEvents=[];$('dbgL').innerHTML='';$('dbgN').textContent='0 events';}
+function dbgCopy(){navigator.clipboard&&navigator.clipboard.writeText(JSON.stringify(loggedEvents.slice().reverse(),null,2));}
 
-    function trackEvent(eventName, id, name, price) {
-      const payload = {
-        event: eventName,
-        ecommerce: {
-          currency: 'BDT',
-          value: price,
-          items: [{ item_id: id, item_name: name, price: price, quantity: 1 }]
-        }
-      };
-      if (eventName === 'purchase') {
-        payload.ecommerce.transaction_id = 'TXN-' + Date.now();
-      }
-      window.dataLayer.push(payload);
+/* ---- Catalogue ---- */
+function visible(){
+  let l=PRODUCTS.filter(p=>(cat==='All'||p.category===cat)&&p.name.toLowerCase().includes(term));
+  if(sort)l=[...l].sort((a,b)=>sort==='asc'?a.price-b.price:b.price-a.price);
+  return l;
+}
+function renderCats(){
+  const cs=['All',...new Set(PRODUCTS.map(p=>p.category))];
+  $('cats').innerHTML=cs.map(c=>`<button aria-pressed="${c===cat}" onclick="setCat('${c}')">${c}</button>`).join('');
+}
+function renderGrid(fire){
+  const l=visible();
+  $('grid').innerHTML=l.length?l.map(p=>`
+   <article class="card">
+     <div class="thumb" style="background:${p.bg}" onclick="openProd('${p.id}','list')">${p.emoji}</div>
+     <div class="cat">${p.category}</div>
+     <h3 onclick="openProd('${p.id}','list')">${esc(p.name)}</h3>
+     <div class="rate">★ ${p.rating}</div>
+     <div class="price">${money(p.price)}</div>
+     <div class="row"><button class="btn btn-s" onclick="openProd('${p.id}','list')">Details</button><button class="btn btn-d" onclick="addToCart('${p.id}','list')">Add to cart</button></div>
+   </article>`).join(''):'<div class="empty">No products match your search.</div>';
+  if(fire&&l.length)track('view_item_list',{item_list_id:cat.toLowerCase().replace(/\s/g,'_'),item_list_name:cat,currency:CUR,items:l.map((p,i)=>item(p,{index:i,item_list_name:cat}))});
+}
+function setCat(c){cat=c;renderCats();renderGrid(true);}
+$('sort').onchange=e=>{sort=e.target.value;renderGrid(false);};
+let st;$('q').oninput=e=>{term=e.target.value.trim().toLowerCase();renderGrid(false);clearTimeout(st);
+  if(term.length>1)st=setTimeout(()=>track('search',undefined,{search_term:term}),800);};
 
-      if (eventName === 'add_to_cart') cartCount += 1;
-      document.getElementById('status').innerText = `Cart: ${cartCount} items | Last: ${eventName}`;
-    }
-  </script>
+/* ---- Product ---- */
+function openProd(id,from){
+  const p=byId(id);
+  if(from==='list')track('select_item',{item_list_name:cat,items:[item(p,{item_list_name:cat})]});
+  track('view_item',{currency:CUR,value:p.price,items:[item(p)]});
+  $('prodM').innerHTML=`<div class="thumb" style="background:${p.bg};height:180px;cursor:default">${p.emoji}</div>
+   <div class="cat">${p.category} · SKU ${p.id}</div><h2>${esc(p.name)}</h2><div class="rate">★ ${p.rating}</div>
+   <p style="color:var(--muted)">${esc(p.desc)}</p><div class="price" style="margin-top:0">${money(p.price)}</div>
+   <div class="row"><button class="btn btn-s" onclick="closeProd()">Close</button><button class="btn btn-p" onclick="addToCart('${p.id}','detail');closeProd();openCart()">Add to cart</button></div>`;
+  $('prodO').classList.add('open');
+}
+function closeProd(){$('prodO').classList.remove('open');}
+
+/* ---- Cart ---- */
+function save(){sessionStorage.setItem('pc_cart',JSON.stringify(cart));}
+function addToCart(id,src){
+  const p=byId(id),f=cart.find(x=>x.id===id);
+  f?f.qty++:cart.push({...p,qty:1});
+  renderCart();track('add_to_cart',{currency:CUR,value:p.price,items:[item(p,{item_list_name:src==='list'?cat:undefined})]});
+}
+function changeQty(id,d){
+  const x=cart.find(i=>i.id===id);if(!x)return;
+  x.qty+=d;
+  track(d>0?'add_to_cart':'remove_from_cart',{currency:CUR,value:x.price,items:[item(x)]});
+  if(x.qty<=0)cart=cart.filter(i=>i.id!==id);
+  renderCart();
+}
+function renderCart(){
+  save();
+  const n=cart.reduce((s,x)=>s+x.qty,0);
+  $('cc').textContent=n;$('sub').textContent=money(cartVal());$('coBtn').disabled=!cart.length;
+  $('items').innerHTML=cart.length?cart.map(x=>`<div class="ci"><div class="em">${x.emoji}</div>
+    <div class="nm">${esc(x.name)}<div class="cat">${money(x.price)} each</div></div>
+    <div class="qty"><button aria-label="Decrease" onclick="changeQty('${x.id}',-1)">−</button><span>${x.qty}</span><button aria-label="Increase" onclick="changeQty('${x.id}',1)">+</button></div></div>`).join('')
+    :'<p class="empty" style="padding:40px 0">Your cart is empty. Add a product to get started.</p>';
+}
+function openCart(){
+  $('cartO').classList.add('open');
+  if(cart.length)track('view_cart',{currency:CUR,value:cartVal(),items:cartItems()});
+}
+function closeCart(){$('cartO').classList.remove('open');}
+
+/* ---- Checkout ---- */
+const shipFor=()=>cartVal()>=FREE_SHIP&&$('zn').value==='Dhaka'?0:($('zn').value==='Dhaka'?60:120);
+function startCheckout(){
+  if(!cart.length)return;
+  closeCart();
+  track('begin_checkout',{currency:CUR,value:cartVal(),items:cartItems()});
+  $('coForm').style.display='block';$('coOk').style.display='none';back1();
+  $('coO').classList.add('open');
+}
+function closeCo(){$('coO').classList.remove('open');}
+function back1(){$('step1').style.display='block';$('step2').style.display='none';$('s1').className='on';$('s2').className='';}
+function validate(){
+  const ok={nm:$('nm').value.trim().length>2,em:/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('em').value.trim()),ph:/^(\+?88)?01[3-9]\d{8}$/.test($('ph').value.replace(/[\s-]/g,''))};
+  Object.keys(ok).forEach(k=>$(k).parentElement.classList.toggle('bad',!ok[k]));
+  return ok.nm&&ok.em&&ok.ph;
+}
+function toPayment(){
+  if(!validate())return;
+  const ship=shipFor(),tier=$('zn').value;
+  track('add_shipping_info',{currency:CUR,value:cartVal(),shipping_tier:tier,items:cartItems()});
+  $('sum').innerHTML=`<div><span>Subtotal</span><span>${money(cartVal())}</span></div><div><span>Delivery</span><span>${ship?money(ship):'Free'}</span></div><div class="g"><span>Total</span><span>${money(cartVal()+ship)}</span></div>`;
+  $('step1').style.display='none';$('step2').style.display='block';$('s1').className='';$('s2').className='on';
+}
+async function sha256(s){
+  if(!crypto.subtle)return undefined;
+  const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s.trim().toLowerCase()));
+  return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+async function placeOrder(){
+  const ship=shipFor(),sub=cartVal(),pm=$('pm').value;
+  track('add_payment_info',{currency:CUR,value:sub+ship,payment_type:pm,items:cartItems()});
+  const phone=$('ph').value.replace(/[\s-]/g,'').replace(/^\+?88/,'+88');
+  const user_data={sha256_email_address:await sha256($('em').value),sha256_phone_number:await sha256(phone),address:{country:'BD',region:$('zn').value}};
+  const txn='ORD-'+Date.now();
+  track('purchase',{transaction_id:txn,currency:CUR,value:sub+ship,shipping:ship,items:cartItems()},{user_data,payment_type:pm});
+  $('okTxt').textContent='Order '+txn+' · Total '+money(sub+ship)+'. We will confirm by phone shortly.';
+  $('coForm').style.display='none';$('coOk').style.display='block';
+  cart=[];renderCart();
+}
+
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeCart();closeProd();closeCo();}});
+renderCats();renderCart();renderGrid(true);
+</script>
 </body>
 </html>
